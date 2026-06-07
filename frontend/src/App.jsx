@@ -7,8 +7,10 @@ function App() {
   const [artist, setArtist] = useState("");
   const [genre, setGenre] = useState("");
 
+  const API_URL = "https://mern-playlist-app.onrender.com/api/playlists";
+
   const fetchPlaylists = () => {
-    fetch("http://localhost:5000/api/playlists")
+    fetch(API_URL)
       .then((res) => res.json())
       .then((data) => setPlaylists(data))
       .catch((err) => console.error(err));
@@ -22,7 +24,7 @@ function App() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/api/playlists", {
+      const res = await fetch(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -48,7 +50,7 @@ function App() {
 
   const deletePlaylist = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/playlists/${id}`, {
+      await fetch(`${API_URL}/${id}`, {
         method: "DELETE",
       });
 
@@ -104,9 +106,7 @@ function App() {
           <p>{playlist.artist}</p>
           <p>{playlist.genre}</p>
 
-          <button
-            onClick={() => deletePlaylist(playlist._id)}
-          >
+          <button onClick={() => deletePlaylist(playlist._id)}>
             Delete
           </button>
 
